@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#174638">
+<title>المستغفِر | أورادي</title>
+<style>
+:root {
+  --green:#174638;
+  --green2:#24634e;
+  --gold:#c9a75b;
+  --cream:#f8f6ef;
+  --white:#fff;
+  --text:#263b32;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:var(--cream);
+  color:var(--text);
+}
+header {
+  background:linear-gradient(140deg,#123b30,#28634d);
+  color:white;
+  text-align:center;
+  padding:30px 15px 26px;
+  border-bottom:4px solid var(--gold);
+}
+header h1 {
+  margin:0;
+  color:#efd58f;
+  font-size:32px;
+}
+header p {margin:9px 0 0;color:#e9e2d0}
+main {max-width:760px;margin:auto;padding:16px}
+.quote {
+  background:white;
+  border:1px solid #e8dfc9;
+  border-radius:15px;
+  padding:18px;
+  text-align:center;
+  line-height:2;
+  margin-bottom:16px;
+  color:var(--green);
+}
+.quote strong {color:#9a7837}
+.tabs {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+  margin-bottom:16px;
+}
+.tab {
+  border:0;
+  border-radius:10px;
+  padding:12px 5px;
+  background:#e6e9df;
+  color:var(--green);
+  font-size:14px;
+  cursor:pointer;
+}
+.tab.active {background:var(--green);color:white}
+.panel {
+  background:white;
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 3px 12px #0000000b;
+  margin-bottom:15px;
+}
+h2 {color:var(--green);font-size:21px;margin:0 0 15px}
+.counter {
+  text-align:center;
+  padding:12px;
+}
+.number {
+  font-size:55px;
+  font-weight:bold;
+  color:var(--green);
+  margin:10px;
+}
+.btn {
+  border:0;
+  border-radius:12px;
+  padding:13px 18px;
+  font-size:16px;
+  cursor:pointer;
+  background:var(--green);
+  color:white;
+  margin:4px;
+}
+.btn.gold {background:var(--gold);color:#24382e}
+.btn.light {background:#e8eee8;color:var(--green)}
+.btn:active {transform:scale(.97)}
+.actions {display:flex;justify-content:center;flex-wrap:wrap}
+.item {
+  border-bottom:1px solid #eee;
+  padding:14px 0;
+  line-height:1.9;
+}
+.item:last-child {border:0}
+.item button {margin-top:7px}
+.hidden {display:none}
+input {
+  width:100%;
+  padding:13px;
+  border:1px solid #d8ded6;
+  border-radius:10px;
+  font-size:16px;
+  margin:8px 0;
+  font-family:inherit;
+}
+.verse {
+  background:#f7f5ec;
+  border-right:4px solid var(--gold);
+  border-radius:9px;
+  padding:14px;
+  margin:12px 0;
+  line-height:2.1;
+}
+.source {font-size:13px;color:#777}
+footer {
+  text-align:center;
+  padding:20px;
+  color:#777;
+  font-size:13px;
+}
+.status {font-size:13px;color:#777;margin-top:8px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>المُستغفِر</h1>
+  <p>أورادٌ تضيء يومك</p>
+  <p style="color:#efd58f;font-size:19px">
+    ﴿ فَاذْكُرُونِي أَذْكُرْكُمْ ﴾
+  </p>
+  <small>سورة البقرة: 152</small>
+</header>
+
+<main>
+
+<div class="quote">
+  <strong>بسم الله الرحمن الرحيم</strong><br>
+  اجعل لسانك رطباً بذكر الله
+</div>
+
+<nav class="tabs">
+  <button class="tab active" onclick="showTab('home',this)">الرئيسية</button>
+  <button class="tab" onclick="showTab('adhkar',this)">الأذكار</button>
+  <button class="tab" onclick="showTab('virtues',this)">الفضل والثواب</button>
+</nav>
+
+<section id="home">
+
+<div class="panel counter">
+  <h2>الاستغفار</h2>
+  <div>أستغفر الله العظيم وأتوب إليه</div>
+  <div class="number" id="istCount">0</div>
+  <div class="actions">
+    <button class="btn" onclick="increase('ist')">+ استغفار</button>
+    <button class="btn light" onclick="resetCount('ist')">تصفير</button>
+  </div>
+  <div class="status">يمكنك استخدام الميكروفون للعد الصوتي أيضاً</div>
+  <div class="actions">
+    <button class="btn gold" id="voiceBtn" onclick="toggleVoice()">ابدأ الاستماع 🎙</button>
+  </div>
+  <div class="status" id="voiceStatus">الاستماع الصوتي يحتاج إلى متصفح يدعمه وإذن الميكروفون.</div>
+</div>
+
+<div class="panel counter">
+  <h2>الصلاة على سيدنا محمد ﷺ</h2>
+  <div>اللهم صل وسلم على سيدنا محمد</div>
+  <div class="number" id="salCount">0</div>
+  <div class="actions">
+    <button class="btn" onclick="increase('sal')">+ صلاة</button>
+    <button class="btn light" onclick="resetCount('sal')">تصفير</button>
+  </div>
+</div>
+
+<div class="panel counter">
+  <h2>الذكر والتسبيح</h2>
+  <div id="customText">سبحان الله والحمد لله ولا إله إلا الله والله أكبر</div>
+  <div class="number" id="customCount">0</div>
+  <div class="actions">
+    <button class="btn" onclick="increase('custom')">+ تسبيحة</button>
+    <button class="btn light" onclick="resetCount('custom')">تصفير</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>إضافة ورد خاص بك</h2>
+  <input id="newWird" placeholder="اكتب الذكر أو الورد هنا">
+  <button class="btn" onclick="addWird()">إضافة الورد</button>
+  <div id="myWirds"></div>
+</div>
+
+</section>
+
+<section id="adhkar" class="hidden">
+  <div class="panel">
+    <h2>أذكار الصباح</h2>
+    <div class="item">
+      آية الكرسي.
+      <br><small>سورة البقرة: 255</small>
+    </div>
+    <div class="item">
+      ﴿ قُلْ هُوَ اللَّهُ أَحَدٌ ﴾ والمعوذتان.
+      <br><small>ثلاث مرات</small>
+    </div>
+    <div class="item">
+      أصبحنا وأصبح الملك لله، والحمد لله.
+    </div>
+    <div class="item">
+      اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>أذكار المساء</h2>
+    <div class="item">
+      آية الكرسي.
+      <br><small>سورة البقرة: 255</small>
+    </div>
+    <div class="item">
+      ﴿ قُلْ هُوَ اللَّهُ أَحَدٌ ﴾ والمعوذتان.
+      <br><small>ثلاث مرات</small>
+    </div>
+    <div class="item">
+      أمسينا وأمسى الملك لله، والحمد لله.
+    </div>
+    <div class="item">
+      اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.
+    </div>
+  </div>
+</section>
+
+<section id="virtues" class="hidden">
+  <div class="panel">
+    <h2>آيات من القرآن الكريم</h2>
+
+    <div class="verse">
+      ﴿ فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا ۝ يُرْسِلِ السَّمَاءَ عَلَيْكُم مِّدْرَارًا ۝ وَيُمْدِدْكُم بِأَمْوَالٍ وَبَنِينَ وَيَجْعَل لَّكُمْ جَنَّاتٍ وَيَجْعَل لَّكُمْ أَنْهَارًا ﴾
+      <div class="source">سورة نوح: 10–12</div>
+    </div>
+
+    <div class="verse">
+      ﴿ يَا أَيُّهَا الَّذِينَ آمَنُوا اذْكُرُوا اللَّهَ ذِكْرًا كَثِيرًا ۝ وَسَبِّحُوهُ بُكْرَةً وَأَصِيلًا ﴾
+      <div class="source">سورة الأحزاب: 41–42</div>
+    </div>
+
+    <div class="verse">
+      ﴿ وَالذَّاكِرِينَ اللَّهَ كَثِيرًا وَالذَّاكِرَاتِ أَعَدَّ اللَّهُ لَهُم مَّغْفِرَةً وَأَجْرًا عَظِيمًا ﴾
+      <div class="source">سورة الأحزاب: 35</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>من الأحاديث النبوية</h2>
+
+    <div class="item">
+      قال رسول الله ﷺ:
+      «والله إني لأستغفر الله وأتوب إليه في اليوم أكثر من سبعين مرة».
+      <div class="source">صحيح البخاري، حديث 6307</div>
+    </div>
+
+    <div class="item">
+      قال رسول الله ﷺ:
+      «مثل الذي يذكر ربه والذي لا يذكر ربه مثل الحي والميت».
+      <div class="source">صحيح البخاري، حديث 6407</div>
+    </div>
+
+    <div class="item">
+      قال رسول الله ﷺ:
+      «من صلى علي صلاة صلى الله عليه بها عشراً».
+      <div class="source">صحيح مسلم، حديث 408</div>
+    </div>
+
+    <div class="item">
+      قال رسول الله ﷺ:
+      «سبق المفردون». قالوا: وما المفردون يا رسول الله؟ قال: «الذاكرون الله كثيراً والذاكرات».
+      <div class="source">صحيح مسلم، حديث 2676</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  المستغفِر © 2026
+  <br>نسأل الله القبول والإخلاص
+</footer>
+
+<script>
+const defaults = {
+  ist:0,
+  sal:0,
+  custom:0,
+  wirds:[]
+};
+
+let data;
+try {
+  data = JSON.parse(localStorage.getItem('mustaghfirData')) || defaults;
+} catch(e) {
+  data = defaults;
+}
+
+function save() {
+  localStorage.setItem('mustaghfirData',JSON.stringify(data));
+}
+
+function refresh() {
+  document.getElementById('istCount').textContent=data.ist;
+  document.getElementById('salCount').textContent=data.sal;
+  document.getElementById('customCount').textContent=data.custom;
+  renderWirds();
+}
+
+function increase(type) {
+  data[type]++;
+  save();
+  refresh();
+}
+
+function resetCount(type) {
+  if(confirm('هل تريد تصفير هذا العداد؟')) {
+    data[type]=0;
+    save();
+    refresh();
+  }
+}
+
+function addWird() {
+  const input=document.getElementById('newWird');
+  const value=input.value.trim();
+  if(!value) {
+    alert('اكتب الورد أولاً');
+    return;
+  }
+  data.wirds.push({text:value,count:0});
+  input.value='';
+  save();
+  refresh();
+}
+
+function renderWirds() {
+  const area=document.getElementById('myWirds');
+  area.innerHTML='';
+  data.wirds.forEach((w,i)=>{
+    const div=document.createElement('div');
+    div.className='item';
+    const title=document.createElement('div');
+    title.textContent=w.text;
+    const count=document.createElement('strong');
+    count.textContent='العدد: '+w.count;
+    const add=document.createElement('button');
+    add.className='btn';
+    add.textContent='+ زيادة';
+    add.onclick=()=>{
+      w.count++;
+      save();
+      refresh();
+    };
+    const remove=document.createElement('button');
+    remove.className='btn light';
+    remove.textContent='حذف';
+    remove.onclick=()=>{
+      if(confirm('حذف هذا الورد؟')) {
+        data.wirds.splice(i,1);
+        save();
+        refresh();
+      }
+    };
+    div.append(title,count,document.createElement('br'),add,remove);
+    area.appendChild(div);
+  });
+}
+
+function showTab(id,button) {
+  document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+}
+
+let recognition=null;
+let listening=false;
+
+function toggleVoice() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if(!SpeechRecognition) {
+    document.getElementById('voiceStatus').textContent =
+      'المتصفح لا يدعم التعرف على الصوت. جرّب Chrome.';
+    return;
+  }
+
+  if(listening) {
+    recognition.stop();
+    return;
+  }
+
+  recognition=new SpeechRecognition();
+  recognition.lang='ar-SA';
+  recognition.continuous=true;
+  recognition.interimResults=false;
+
+  recognition.onstart=()=>{
+    listening=true;
+    document.getElementById('voiceBtn').textContent='إيقاف الاستماع';
+    document.getElementById('voiceStatus').textContent='أستمع الآن... قل: أستغفر الله';
+  };
+
+  recognition.onresult=(event)=>{
+    for(let i=event.resultIndex;i<event.results.length;i++) {
+      if(!event.results[i].isFinal) continue;
+      const spoken=event.results[i][0].transcript.replace(/[ًٌٍَُِّْـ]/g,'').trim();
+      const matches=spoken.match(/استغفر الله/g);
+      if(matches) {
+        data.ist+=matches.length;
+        save();
+        refresh();
+      }
+    }
+  };
+
+  recognition.onerror=()=>{
+    document.getElementById('voiceStatus').textContent='حدث خطأ في الاستماع أو إذن الميكروفون.';
+  };
+
+  recognition.onend=()=>{
+    listening=false;
+    document.getElementById('voiceBtn').textContent='ابدأ الاستماع 🎙';
+    document.getElementById('voiceStatus').textContent='توقف الاستماع.';
+  };
+
+  recognition.start();
+}
+
+refresh();
+</script>
+</body>
+</html>
