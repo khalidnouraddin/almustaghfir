@@ -390,40 +390,71 @@ function showTab(id,button) {
 let recognition=null;
 let listening=false;
 
+
 function toggleVoice() {
   const SpeechRecognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
 
-  if(!SpeechRecognition) {
+  if (!SpeechRecognition) {
     document.getElementById('voiceStatus').textContent =
-      'المتصفح لا يدعم التعرف على الصوت. جرّب Chrome.';
+      'متصفحك لا يدعم التعرف الصوتي.';
     return;
   }
 
-  if(listening) {
+  if (!('processLocally' in SpeechRecognition.prototype)) {
+    document.getElementById('voiceStatus').textContent =
+      'التعرف الصوتي المحلي غير مدعوم في هذا المتصفح.';
+    return;
+  }
+
+  if (listening) {
     recognition.stop();
     return;
   }
 
-  recognition=new SpeechRecognition();
-  recognition.lang='ar-SA';
-  recognition.continuous=true;
-  recognition.interimResults=false;
+  recognition = new SpeechRecognition();
+  recognition.lang = 'ar';
+  recognition.continuous = true;
+  recognition.interimResults = false;
+  recognition.processLocally = true;
 
-  recognition.onstart=()=>{
-    listening=true;
-    document.getElementById('voiceBtn').textContent='إيقاف الاستماع';
-    document.getElementById('voiceStatus').textContent='أستمع الآن... قل: أستغفر الله';
+  recognition.onstart = () => {
+    listening = true;
+    document.getElementById('voiceBtn').textContent = 'إيقاف الاستماع';
+    document.getElementById('voiceStatus').textContent =
+      'الاستماع المحلي يعمل. قل: أستغفر الله';
   };
 
-  recognition.onresult=(event)=>{
-    for(let i=event.resultIndex;i<event.results.length;i++) {
-      if(!event.results[i].isFinal) continue;
-      const spoken=event.results[i][0].transcript.replace(/[ًٌٍَُِّْـ]/g,'').trim();
-      const matches=spoken.match(/استغفر الله/g);
-      if(matches) {
-        data.ist+=matches.length;
+  recognition.onresult = (event) => {
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      if (!event.results[i].isFinal) continue;
+
+      const spoken = event.results[i][0].transcript
+        .replace(/[ًٌٍَُِّْـ]/g, '')
+        .trim();
+
+      if (/أستغفر\s*الله|استغفر\s*الله/.test(spoken)) {
+        data.ist++;
         save();
+        refresh();
+      }
+    }
+  };
+
+  recognition.onerror = (event) => {
+    document.getElementById('voiceStatus').textContent =
+      'تعذر الاستماع: ' + event.error;
+  };
+
+  recognition.onend = () => {
+    listening = false;
+    document.getElementById('voiceBtn').textContent = 'ابدأ الاستماع 🎙';
+  };
+
+  recognition.start();
+}
+
+
         refresh();
       }
     }
